@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ObjectMap",
+  "description": "Scan result from selective-blur. Language-agnostic contract between scan and apply phases.",
+  "type": "object",
+  "required": ["video", "model", "tracks"],
+  "properties": {
+    "video": {
+      "type": "object",
+      "required": ["path", "width", "height", "fps", "total_frames"],
+      "properties": {
+        "path": { "type": "string" },
+        "width": { "type": "integer" },
+        "height": { "type": "integer" },
+        "fps": { "type": "number" },
+        "total_frames": { "type": "integer" }
+      }
+    },
+    "model": { "type": "string" },
+    "tracks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "confidence_avg", "frame_start", "frame_end", "detections"],
+        "properties": {
+          "id": { "type": "integer" },
+          "label": { "type": "string" },
+          "confidence_avg": { "type": "number" },
+          "frame_start": { "type": "integer" },
+          "frame_end": { "type": "integer" },
+          "thumbnail_b64": { "type": ["string", "null"] },
+          "detections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["frame", "bbox", "confidence"],
+              "properties": {
+                "frame": { "type": "integer" },
+                "bbox": {
+                  "type": "array",
+                  "items": { "type": "number" },
+                  "minItems": 4,
+                  "maxItems": 4
+                },
+                "confidence": { "type": "number" },
+                "mask_rle": { "type": ["string", "null"] }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
